@@ -6,7 +6,7 @@ from contextlib import asynccontextmanager
 import httpx
 import psycopg
 from fastapi import Depends, FastAPI, Header, HTTPException
-from fastapi.responses import FileResponse
+from fastapi.responses import HTMLResponse
 from langchain.agents import create_agent
 from langchain_core.messages import HumanMessage, ToolMessage
 from langchain_core.tools import tool
@@ -15,6 +15,7 @@ from langgraph.checkpoint.postgres import PostgresSaver
 from pydantic import BaseModel, Field
 from supabase import create_client
 from api.config import database_url
+from api.ui import INDEX_HTML
 
 
 def db():
@@ -82,7 +83,7 @@ app = FastAPI(title='AulaIA')
 
 @app.get('/')
 def home():
-    return FileResponse('public/index.html')
+    return HTMLResponse(INDEX_HTML)
 
 
 @app.get('/api/config')
